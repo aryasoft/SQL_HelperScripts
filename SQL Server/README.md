@@ -17,7 +17,12 @@ This script creates a comprehensive stored procedure `sp_ServerInfo` along with 
 - Database counts and total sizes
 
 **Usage:**
+First, execute the `sp_ServerInfoWithHelperFunctions.sql` script in the `master` database. This will create the necessary objects in the `master` database. 
+
+Then, retrieve the server information with the following command:
 ```sql
+USE [master]
+GO 
 EXEC master.dbo.sp_ServerInfo;
 ```
 > **Note:** This script works on an instance basis. You can easily build a server inventory by running this across multiple instances and pasting the output rows into an Excel spreadsheet line by line.
@@ -26,6 +31,8 @@ EXEC master.dbo.sp_ServerInfo;
 **Cleanup (Drop Objects):**
 If you need to remove the procedure and its helper functions, use the following code:
 ```sql
+USE [master]
+GO 
 DROP FUNCTION [dbo].[fn_format_number];
 DROP FUNCTION [dbo].[fn_friendly_age];
 DROP FUNCTION [dbo].[fn_friendly_size];
