@@ -88,7 +88,7 @@ AS
     -- Değişkenler
     v_host_name              VARCHAR2(100);
     v_instance_name          VARCHAR2(100);
-    v_version_full           VARCHAR2(200);
+    v_version                VARCHAR2(200);
     v_startup_time           TIMESTAMP;
     v_uptime                 VARCHAR2(50);
     v_db_character_set       VARCHAR2(100);
@@ -107,8 +107,8 @@ AS
 
 BEGIN
     -- Bilgileri V$ görünümlerinden topla
-    SELECT host_name, instance_name, version_full, startup_time
-    INTO v_host_name, v_instance_name, v_version_full, v_startup_time
+    SELECT host_name, instance_name, version, startup_time
+    INTO v_host_name, v_instance_name, v_version, v_startup_time
     FROM V$INSTANCE;
 
     SELECT value INTO v_is_rac FROM V$PARAMETER WHERE name = 'cluster_database';
@@ -129,7 +129,8 @@ BEGIN
 
     SELECT value INTO v_parallel_max_servers FROM V$PARAMETER WHERE name = 'parallel_max_servers';
 
-    SELECT COUNT(*) INTO v_user_schema_count FROM dba_users WHERE oracle_maintained = 'N';
+    -- oracle_maintained is 12c+, using default_tablespace for 11g compatibility
+    SELECT COUNT(*) INTO v_user_schema_count FROM dba_users WHERE default_tablespace NOT IN ('SYSTEM', 'SYSAUX');
     SELECT SUM(bytes) / 1024 / 1024 INTO v_total_db_size_mb FROM dba_data_files;
 
     SELECT
@@ -146,7 +147,7 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE(RPAD('Host Name', 30) || ': ' || v_host_name);
     DBMS_OUTPUT.PUT_LINE(RPAD('Instance Name', 30) || ': ' || v_instance_name);
     DBMS_OUTPUT.PUT_LINE(RPAD('Configuration', 30) || ': ' || v_is_rac);
-    DBMS_OUTPUT.PUT_LINE(RPAD('Version', 30) || ': ' || v_version_full);
+    DBMS_OUTPUT.PUT_LINE(RPAD('Version', 30) || ': ' || v_version);
     DBMS_OUTPUT.PUT_LINE(RPAD('Uptime', 30) || ': ' || v_uptime || ' (since ' || TO_CHAR(v_startup_time, 'YYYY-MM-DD HH24:MI:SS') || ')');
 
     DBMS_OUTPUT.PUT_LINE(RPAD('-', 80, '-'));
