@@ -39,16 +39,3 @@ DROP FUNCTION [dbo].[fn_friendly_size];
 DROP FUNCTION [dbo].[fn_friendly_time];
 DROP PROCEDURE [dbo].[sp_ServerInfo];
 ```
-
-#### 2. `createDistinctQueryBasedOnIndex` (`SQL Server/createDistinctQueryBasedOnIndex.sql`)
-A utility function that generates a dynamic SQL `SELECT` statement based on the columns of a specified index. This is useful for quickly constructing a query to retrieve distinct values of an index without manually typing out the column names.
-
-**Parameters:**
-- `@schemaName` (nvarchar) - Schema of the table
-- `@tableName` (nvarchar) - Table name
-- `@indexName` (nvarchar) - Index name
-
-**Usage:**
-```sql
-SELECT dbo.createDistinctQueryBasedOnIndex('dbo', 'YourTableName', 'YourIndexName');
-```
