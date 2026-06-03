@@ -8,7 +8,7 @@ This directory contains helper scripts specifically designed for Microsoft SQL S
 
 ### Available Scripts
 
-#### 1. `sp_ServerInfo` (`SQL Server/sp_ServerInfoWithHelperFunctions.sql`)
+#### 1. `sp_ServerInfo` (`sp_ServerInfoWithHelperFunctions.sql`)
 This script creates a comprehensive stored procedure `sp_ServerInfo` along with necessary helper functions (`fn_format_number`, `fn_friendly_age`, `fn_friendly_size`, `fn_friendly_time`) to retrieve detailed information about your SQL Server instance, including:
 - Server hardware configuration (CPU, Memory, Core count, NUMA nodes)
 - SQL Server version, edition, and update level

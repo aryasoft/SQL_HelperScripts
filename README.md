@@ -10,7 +10,7 @@ This repository is organized by database platform. Each directory contains scrip
 Contains scripts for Microsoft SQL Server.
 - **`sp_ServerInfo`**: A comprehensive stored procedure to retrieve detailed server hardware configuration, memory allocation, and instance details. Useful for quickly building a server inventory.
 
-For more details, see the [SQL Server README](./SQL%20Server/README.md).
+For more details, see the [SQL Server Inventory README](./SQL%20Server/Inventory/README.md).
 
 ### [Oracle](./Oracle/)
 Contains scripts for Oracle Database.
