@@ -22,28 +22,14 @@ Tüm nesneler `master` veritabanında oluşturulur.
 | `fn_format_number`, `fn_friendly_age`, `fn_friendly_size`, `fn_friendly_time` | Fonksiyon | Biçimlendirme yardımcıları. |
 | `fn_mask_value` | Fonksiyon | Sunucu adı, hesap ve IP adresini maskeler. |
 
+Aynı adlı nesneler varsa script önce onları siler, bu yüzden ayrıca bir hazırlık gerekmez.
+
 Instance'ta Availability Group varsa `sp_ServerInfo` replica'ları ek bir sonuç olarak döndürür. `@SampleSeconds` sıfırdan büyükse saniyedeki toplu istek (batch) ve transaction sayısı örneğini de verir.
 
 ## Gereksinimler
 
 - `sysadmin` yetkisi (script `master` içinde nesne oluşturur ve `msdb` okur).
 - SQL Server 2012 ve sonrası. Bazı sütunlar daha yeni bir sürüm gerektirir; eski sürümlerde `n/a` görünür ya da boş kalır (işletim sistemi: 2017+, bellek modeli: 2016 SP1+, instant file initialization: 2016 SP1+).
-
-## Çalıştırmadan önce
-
-Script yukarıdaki nesneleri uyarı vermeden silip yeniden oluşturur. Bu adlarda nesne olup olmadığını kontrol edin:
-
-```sql
-USE master;
-GO
-SELECT name, type_desc, create_date
-FROM sys.objects
-WHERE name IN (N'fn_format_number', N'fn_friendly_age', N'fn_friendly_size',
-               N'fn_friendly_time', N'fn_mask_value',
-               N'sp_ServerInfo', N'sp_DatabaseInfo');
-```
-
-Sonuç boş dönmelidir. Boş değilse, o nesnelerin nereden geldiğini öğrenmeden script'i çalıştırmayın.
 
 ## Kullanım
 
@@ -167,28 +153,14 @@ Everything is created in the `master` database.
 | `fn_format_number`, `fn_friendly_age`, `fn_friendly_size`, `fn_friendly_time` | Functions | Formatting helpers. |
 | `fn_mask_value` | Function | Masks host names, accounts and IP addresses. |
 
+If objects with the same names already exist, the script drops and re-creates them, so no preparation is needed.
+
 `sp_ServerInfo` also returns the availability group replicas as an extra result when the instance has availability groups, and a workload sample (batch requests/sec and transactions/sec) when `@SampleSeconds` is greater than 0.
 
 ## Requirements
 
 - `sysadmin` permission (the script creates objects in `master` and reads `msdb`).
-- SQL Server 2012 or later. Some columns need a newer version and show `n/a` or stay empty on older builds (operating system: 2017+, memory model: 2016 SP1+, instance file initialization: 2016 SP1+).
-
-## Before you run it
-
-The script drops and re-creates the objects listed above without a warning. Check that none of those names is already in use:
-
-```sql
-USE master;
-GO
-SELECT name, type_desc, create_date
-FROM sys.objects
-WHERE name IN (N'fn_format_number', N'fn_friendly_age', N'fn_friendly_size',
-               N'fn_friendly_time', N'fn_mask_value',
-               N'sp_ServerInfo', N'sp_DatabaseInfo');
-```
-
-The result should be empty. If it is not, do not run the script until you know where those objects come from.
+- SQL Server 2012 or later. Some columns need a newer version and show `n/a` or stay empty on older builds (operating system: 2017+, memory model: 2016 SP1+, instant file initialization: 2016 SP1+).
 
 ## Usage
 
