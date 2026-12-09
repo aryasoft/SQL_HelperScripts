@@ -9,7 +9,7 @@ Bu klasördeki dosyalar:
 | Dosya | Amaç |
 | :--- | :--- |
 | `sp_ServerInfoWithHelperFunctions.sql` | Yardımcı fonksiyonları ve iki prosedürü oluşturur, ardından bir kez çalıştırır. |
-| `Sample SQL Inventory.xlsx` | Maskeli çıktıyla doldurulmuş örnek Excel dosyası (her prosedür için bir sayfa, toplam iki sayfa). |
+| [`Sample SQL Inventory.xlsx`](Sample%20SQL%20Inventory.xlsx) | Maskeli çıktıyla doldurulmuş örnek Excel dosyası (her prosedür için bir sayfa, toplam iki sayfa). |
 
 ## Script'in oluşturduğu nesneler
 
@@ -80,7 +80,7 @@ Beş ve üzeri karakterli sunucu ve hesap adlarında ilk ve son iki karakter gö
 
 ## Excel'de envanter oluşturma
 
-`Sample SQL Inventory.xlsx` iki sayfadan oluşur:
+[`Sample SQL Inventory.xlsx`](Sample%20SQL%20Inventory.xlsx) iki sayfadan oluşur:
 
 - **Instance Information**: `sp_ServerInfo` sonucunu yapıştırın, instance başına bir satır.
 - **Database Information**: `sp_DatabaseInfo` sonucunu yapıştırın, veritabanı başına bir satır.
@@ -140,7 +140,7 @@ Files in this folder:
 | File | Purpose |
 | :--- | :--- |
 | `sp_ServerInfoWithHelperFunctions.sql` | Creates the helper functions and the two procedures, then runs them once. |
-| `Sample SQL Inventory.xlsx` | A sample workbook filled with masked output (two sheets, one per procedure). |
+| [`Sample SQL Inventory.xlsx`](Sample%20SQL%20Inventory.xlsx) | A sample workbook filled with masked output (two sheets, one per procedure). |
 
 ## What the script creates
 
@@ -211,7 +211,7 @@ Host names and account parts of five or more characters keep the first and last 
 
 ## Building an inventory in Excel
 
-`Sample SQL Inventory.xlsx` has two sheets:
+[`Sample SQL Inventory.xlsx`](Sample%20SQL%20Inventory.xlsx) has two sheets:
 
 - **Instance Information**: paste the `sp_ServerInfo` result, one row per instance.
 - **Database Information**: paste the `sp_DatabaseInfo` result, one row per database.
