@@ -289,7 +289,7 @@ DECLARE @sql nvarchar(max), @sql2 nvarchar(max), @sql3 nvarchar(max),
  
     IF OBJECT_ID('tempdb..##TMP') IS NOT NULL BEGIN      DROP TABLE ##TMP    END
  
-    DECLARE @ServiceUptime NVARCHAR(8);
+    DECLARE @ServiceUptime NVARCHAR(20);
     SELECT @ServiceUptime = CAST(DATEDIFF(HOUR,create_date,GETDATE()) AS nvarchar(16)) + ' Hours' FROM sys.databases WHERE database_id = 2
  
  
