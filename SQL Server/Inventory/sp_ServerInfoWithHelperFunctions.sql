@@ -564,3 +564,5 @@ DECLARE @MaskSensitive bit = 0, @SampleSeconds smallint = 0, @CleanupObjects bit
 exec master.dbo.sp_ServerInfo @MaskSensitive = @MaskSensitive, @SampleSeconds = @SampleSeconds;
 exec master.dbo.sp_DatabaseInfo @MaskSensitive = @MaskSensitive, @CleanupObjects = @CleanupObjects;
 
+
+GO
